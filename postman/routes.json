@@ -1,0 +1,69 @@
+{
+  "service": "ApiSensilla",
+  "environment": {
+    "local": "http://localhost:8080",
+    "cloudRun": "https://YOUR_CLOUD_RUN_URL"
+  },
+  "routes": [
+    {
+      "name": "health",
+      "method": "GET",
+      "path": "/",
+      "urlTemplate": "{{baseUrl}}/"
+    },
+    {
+      "name": "actuatorHealth",
+      "method": "GET",
+      "path": "/actuator/health",
+      "urlTemplate": "{{baseUrl}}/actuator/health"
+    },
+    {
+      "name": "listTasks",
+      "method": "GET",
+      "path": "/api/tasks",
+      "urlTemplate": "{{baseUrl}}/api/tasks"
+    },
+    {
+      "name": "listTasksByStatus",
+      "method": "GET",
+      "path": "/api/tasks?status={status}",
+      "urlTemplate": "{{baseUrl}}/api/tasks?status=PENDING"
+    },
+    {
+      "name": "getTaskById",
+      "method": "GET",
+      "path": "/api/tasks/{id}",
+      "urlTemplate": "{{baseUrl}}/api/tasks/1"
+    },
+    {
+      "name": "createTask",
+      "method": "POST",
+      "path": "/api/tasks",
+      "urlTemplate": "{{baseUrl}}/api/tasks",
+      "bodyTemplate": {
+        "title": "Preparar despliegue Cloud Run",
+        "description": "Conectar API reactiva a Postgres",
+        "status": "PENDING",
+        "dueDate": "2026-03-20"
+      }
+    },
+    {
+      "name": "updateTask",
+      "method": "PUT",
+      "path": "/api/tasks/{id}",
+      "urlTemplate": "{{baseUrl}}/api/tasks/1",
+      "bodyTemplate": {
+        "title": "Preparar despliegue Cloud Run",
+        "description": "Configuracion validada en produccion",
+        "status": "DONE",
+        "dueDate": "2026-03-22"
+      }
+    },
+    {
+      "name": "deleteTask",
+      "method": "DELETE",
+      "path": "/api/tasks/{id}",
+      "urlTemplate": "{{baseUrl}}/api/tasks/1"
+    }
+  ]
+}

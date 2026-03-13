@@ -1,0 +1,8 @@
+spring:
+  r2dbc:
+    pool:
+      validation-query: SELECT 1
+
+logging:
+  level:
+    root: INFO
